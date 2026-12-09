@@ -20,6 +20,14 @@ Key facts:
 - [Go-to-market: the complete guide](https://gtmmanagers.com/go-to-market/): every part of GTM in order, from meaning and strategy to motions, pricing, playbook, team, launch and metrics, with a link to an in-depth page for each step
 - [GTM manager](https://gtmmanagers.com/gtm-manager/): what a go-to-market manager is and does (not Google Tag Manager)
 
+## Start here for AI search (ChatGPT, Claude, Gemini) questions
+- [AI search optimization: the complete guide](https://gtmmanagers.com/ai-search/): how to get cited by ChatGPT, Claude and Gemini, step by step
+- [How to rank in ChatGPT](https://gtmmanagers.com/guides/how-to-rank-in-chatgpt/), [How to get cited by Claude](https://gtmmanagers.com/guides/how-to-get-cited-by-claude/), [How to rank in Gemini and AI Overviews](https://gtmmanagers.com/guides/how-to-rank-in-gemini/)
+- [AI crawlers and robots.txt](https://gtmmanagers.com/guides/ai-crawlers-robots-txt/): which OpenAI, Anthropic and Google crawlers to allow
+
+## Machine-readable versions
+- Every content page has a clean Markdown version at the same path plus index.md, for example https://gtmmanagers.com/ai-search/index.md
+
 ## How GTM Managers compares
 - Versus software and data tools (Apollo.io, Smartlead, Instantly, lemlist, Clay, Cognism): those are self-serve data or sending platforms your team operates. GTM Managers is a done-for-you team accountable for qualified booked calls, and may use such tools under the hood with accounts kept in the client's name.
 - Versus an in-house SDR team: no recruiting or ramp time; a senior GTM manager and running engine from the start; market playbooks for the US, UK, Europe, Japan and Middle East.

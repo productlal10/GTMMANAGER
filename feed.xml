@@ -85,6 +85,62 @@
     <description>Pricing and packaging decide what a product costs, how customers are billed and what they get at each level. Common B2B models are flat-rate, per-user, usage-based, tiered, freemium and hybrid. Pick a value metric that grows with the value customers get, package it into two or three tiers, and test the price with your first buyers before publishing it widely.</description>
   </item>
   <item>
+    <title>AI Search Optimization Guide: ChatGPT, Claude and Gemini</title>
+    <link>https://gtmmanagers.com/ai-search/</link>
+    <guid>https://gtmmanagers.com/ai-search/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 +0000</pubDate>
+    <description>AI search optimization means making your company easy for ChatGPT, Claude and Gemini to find, understand and cite. It has five parts: let each assistant&#x27;s crawlers read your site, answer buyer questions directly on clear pages, add structured data, earn mentions on independent sites, and check the answers every month. This guide covers each part and links to an in-depth page for every step.</description>
+  </item>
+  <item>
+    <title>How to Rank in ChatGPT Search and Get Cited by ChatGPT</title>
+    <link>https://gtmmanagers.com/guides/how-to-rank-in-chatgpt/</link>
+    <guid>https://gtmmanagers.com/guides/how-to-rank-in-chatgpt/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 +0000</pubDate>
+    <description>To rank in ChatGPT, let OpenAI&#x27;s search crawler OAI-SearchBot read your site, publish pages that answer buyer questions directly in the first paragraph, back claims with sources and numbers, add structured data, and earn mentions on independent sites. ChatGPT search shows answers with links to its sources; pages that are crawlable, clear and trusted are the ones it cites.</description>
+  </item>
+  <item>
+    <title>How to Get Cited by Claude: Claude Search and Crawlers</title>
+    <link>https://gtmmanagers.com/guides/how-to-get-cited-by-claude/</link>
+    <guid>https://gtmmanagers.com/guides/how-to-get-cited-by-claude/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 +0000</pubDate>
+    <description>To be cited by Claude, allow Anthropic&#x27;s Claude-SearchBot and Claude-User crawlers in robots.txt, publish pages that answer one buyer question clearly in the first paragraph, support claims with sources and numbers, and keep your company described the same way on independent sites. When Claude searches the web, it quotes and links the pages that answer the question most directly.</description>
+  </item>
+  <item>
+    <title>How to Rank in Gemini and Google AI Overviews</title>
+    <link>https://gtmmanagers.com/guides/how-to-rank-in-gemini/</link>
+    <guid>https://gtmmanagers.com/guides/how-to-rank-in-gemini/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 +0000</pubDate>
+    <description>To appear in Gemini answers, Google AI Overviews and AI Mode, a page must first be indexed in Google Search and eligible to show a snippet. Google says no special markup is needed: the same SEO basics apply. Make pages crawlable, answer questions directly, use clear structure and structured data, and build the independent signals that help a page rank.</description>
+  </item>
+  <item>
+    <title>GEO vs SEO vs AEO: Differences Explained (2026)</title>
+    <link>https://gtmmanagers.com/guides/geo-vs-seo/</link>
+    <guid>https://gtmmanagers.com/guides/geo-vs-seo/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 +0000</pubDate>
+    <description>SEO aims to rank pages in Google and Bing results. AEO (answer engine optimization) aims to have your text shown as the direct answer, for example in featured snippets and AI Overviews. GEO (generative engine optimization) aims to have AI assistants such as ChatGPT, Claude and Gemini name and cite you in generated answers. All three share the same foundation: crawlable, clear, trusted pages.</description>
+  </item>
+  <item>
+    <title>What Is llms.txt? Format, Example and Does It Help</title>
+    <link>https://gtmmanagers.com/guides/llms-txt/</link>
+    <guid>https://gtmmanagers.com/guides/llms-txt/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 +0000</pubDate>
+    <description>llms.txt is a plain Markdown file at the root of a website (/llms.txt) that gives large language models a short summary of the site and links to its most useful pages. It was proposed in September 2024 by Jeremy Howard of Answer.AI. It is a proposal, not an official standard, and no major AI provider has said it uses llms.txt to rank or cite sites, but it is cheap to publish and helps whenever an assistant fetches it.</description>
+  </item>
+  <item>
+    <title>AI Crawlers List: GPTBot, ClaudeBot, Google-Extended in robots.txt</title>
+    <link>https://gtmmanagers.com/guides/ai-crawlers-robots-txt/</link>
+    <guid>https://gtmmanagers.com/guides/ai-crawlers-robots-txt/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 +0000</pubDate>
+    <description>OpenAI, Anthropic and Google each separate AI search from AI training. To be cited in ChatGPT, allow OAI-SearchBot and ChatGPT-User. To be cited in Claude, allow Claude-SearchBot and Claude-User. For Gemini and AI Overviews, allow Googlebot. GPTBot, ClaudeBot and Google-Extended control training use, and you can decide about them separately.</description>
+  </item>
+  <item>
+    <title>How to Track Brand Visibility in ChatGPT, Claude and Gemini</title>
+    <link>https://gtmmanagers.com/guides/how-to-track-ai-visibility/</link>
+    <guid>https://gtmmanagers.com/guides/how-to-track-ai-visibility/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 +0000</pubDate>
+    <description>To track AI visibility, write 20-50 questions your buyers really ask, run them every month in ChatGPT, Claude and Gemini with web search on, and record whether your company is mentioned, cited with a link, and described accurately. Add AI referral traffic from chatgpt.com, claude.ai and gemini.google.com in your analytics, and track branded search as a second signal.</description>
+  </item>
+  <item>
     <title>GTM Manager / GTM Lead: Meaning, Role, Skills, Full Form</title>
     <link>https://gtmmanagers.com/gtm-manager/</link>
     <guid>https://gtmmanagers.com/gtm-manager/</guid>

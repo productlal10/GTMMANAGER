@@ -168,6 +168,8 @@ Q: Which AI assistants does AI search optimization cover?
 A: The assistants B2B buyers use to research providers: ChatGPT, Claude, Gemini, Perplexity, Microsoft Copilot and Google's AI Overviews and AI Mode.
 Q: How do you measure AI search visibility?
 A: By asking the assistants a fixed set of real buyer questions on a regular schedule and recording whether your company is mentioned or cited, and by tracking referral visits from AI assistants in your analytics.
+Q: Do you optimize for Claude and Gemini as well as ChatGPT?
+A: Yes. Each assistant uses different crawlers and sources: ChatGPT relies on OAI-SearchBot and search providers, Claude on Claude-SearchBot and Claude-User, and Gemini on Google Search. We check crawler access, content and mentions for all three and test the answers monthly.
 
 ### Appointment setting agency
 URL: https://gtmmanagers.com/appointment-setting-agency/
@@ -1034,6 +1036,100 @@ Q: What is a value metric?
 A: A value metric is the unit a product charges for, such as users, contacts or transactions. A good value metric grows as the customer gets more value from the product.
 Q: Freemium or free trial?
 A: Freemium suits products many people can use alone, with some upgrading over time. A free trial suits products whose value is clear within days. Neither suits products that need setup or several decision-makers; use a guided pilot instead.
+
+### AI search: the complete guide
+URL: https://gtmmanagers.com/ai-search/
+AI search optimization means making your company easy for ChatGPT, Claude and Gemini to find, understand and cite. It has five parts: let each assistant's crawlers read your site, answer buyer questions directly on clear pages, add structured data, earn mentions on independent sites, and check the answers every month. This guide covers each part and links to an in-depth page for every step.
+Q: What is AI search optimization?
+A: AI search optimization is the work of making a company easy for AI assistants such as ChatGPT, Claude and Gemini to find, understand and cite. It is also called generative engine optimization (GEO), answer engine optimization (AEO) or LLM SEO.
+Q: Can anyone guarantee that ChatGPT, Claude or Gemini will recommend my company?
+A: No. Nobody controls what these assistants say. You can make citations much more likely with crawlable, clear, well-sourced pages and independent mentions, and you can track the answers over time.
+Q: Is AI search optimization different from SEO?
+A: Partly. The foundations are the same: crawlable, indexed, well-structured pages. AI search adds a focus on direct answers, verifiable facts, AI crawler access and mentions on sites the assistants trust.
+Q: Which AI assistant should a B2B company focus on first?
+A: Check which assistants your buyers use and test your key questions in each. Gemini and Google AI Overviews depend on Google Search, so SEO work helps there first; ChatGPT and Claude also need their own search crawlers to be allowed.
+
+### How to rank in ChatGPT
+URL: https://gtmmanagers.com/guides/how-to-rank-in-chatgpt/
+To rank in ChatGPT, let OpenAI's search crawler OAI-SearchBot read your site, publish pages that answer buyer questions directly in the first paragraph, back claims with sources and numbers, add structured data, and earn mentions on independent sites. ChatGPT search shows answers with links to its sources; pages that are crawlable, clear and trusted are the ones it cites.
+Q: How do I get my website to show up in ChatGPT?
+A: Allow OAI-SearchBot in robots.txt, get indexed in Bing and Google, publish pages that answer buyer questions directly, and earn mentions on independent sites. ChatGPT search cites pages it can crawl and trust.
+Q: Does blocking GPTBot remove my site from ChatGPT search?
+A: No. GPTBot is OpenAI's training crawler. Inclusion in ChatGPT search answers depends on OAI-SearchBot. You can block one and allow the other.
+Q: What is OAI-SearchBot?
+A: OAI-SearchBot is OpenAI's crawler for ChatGPT search. It crawls pages so they can be shown and linked in ChatGPT's search answers.
+Q: How long does it take to appear in ChatGPT?
+A: Pages can appear in ChatGPT search answers once they are crawled and indexed, often within days to weeks. Knowledge built into the model itself changes only when a new model is trained.
+Q: Can I pay to rank in ChatGPT?
+A: Not for organic answers. There is no paid placement in ChatGPT's organic search answers; what you can control is crawlability, content quality and independent mentions.
+
+### How to get cited by Claude
+URL: https://gtmmanagers.com/guides/how-to-get-cited-by-claude/
+To be cited by Claude, allow Anthropic's Claude-SearchBot and Claude-User crawlers in robots.txt, publish pages that answer one buyer question clearly in the first paragraph, support claims with sources and numbers, and keep your company described the same way on independent sites. When Claude searches the web, it quotes and links the pages that answer the question most directly.
+Q: How do I get my website cited by Claude?
+A: Allow Claude-SearchBot and Claude-User in robots.txt, answer buyer questions directly on clear, well-sourced pages, and keep your company described consistently on independent sites. Claude cites the pages that answer a question most directly.
+Q: What is ClaudeBot?
+A: ClaudeBot is Anthropic's crawler for collecting public web content that may be used to train its models. It is separate from Claude-SearchBot, which supports Claude's search results, and Claude-User, which fetches pages for users.
+Q: Does blocking ClaudeBot stop Claude from citing my site?
+A: Not by itself. Search and user fetches use Claude-SearchBot and Claude-User. Blocking those can reduce your visibility in Claude's answers.
+Q: Does Claude use llms.txt?
+A: Anthropic has not said that Claude uses llms.txt to rank or cite sites. It is still a useful plain-text summary when Claude or another assistant fetches your site, and it costs little to publish.
+
+### How to rank in Gemini and AI Overviews
+URL: https://gtmmanagers.com/guides/how-to-rank-in-gemini/
+To appear in Gemini answers, Google AI Overviews and AI Mode, a page must first be indexed in Google Search and eligible to show a snippet. Google says no special markup is needed: the same SEO basics apply. Make pages crawlable, answer questions directly, use clear structure and structured data, and build the independent signals that help a page rank.
+Q: How do I get my site into Google AI Overviews?
+A: Make sure the page is indexed in Google Search and allowed to show a snippet, answer the question directly, use clear structure, and build the signals that help it rank. Google says no special markup is required for AI Overviews.
+Q: Does blocking Google-Extended remove my site from AI Overviews?
+A: No. Google states that Google-Extended does not affect inclusion or ranking in Google Search. AI Overviews and AI Mode are Search features, controlled by Googlebot access and snippet settings.
+Q: Is Gemini SEO different from Google SEO?
+A: Mostly no. Gemini and Google's AI features rely on Google Search, so indexed, well-structured, trusted pages are the foundation. The extra focus is on direct answers and covering follow-up questions.
+Q: Can I see AI Overviews traffic in Search Console?
+A: Clicks and impressions from AI Overviews and AI Mode are included in the Search Console Performance report together with other web search traffic.
+
+### GEO vs SEO vs AEO
+URL: https://gtmmanagers.com/guides/geo-vs-seo/
+SEO aims to rank pages in Google and Bing results. AEO (answer engine optimization) aims to have your text shown as the direct answer, for example in featured snippets and AI Overviews. GEO (generative engine optimization) aims to have AI assistants such as ChatGPT, Claude and Gemini name and cite you in generated answers. All three share the same foundation: crawlable, clear, trusted pages.
+Q: What is GEO in marketing?
+A: GEO stands for generative engine optimization: making content easy for generative AI assistants such as ChatGPT, Claude and Gemini to find, trust and cite, so a company appears in AI-generated answers.
+Q: Is GEO replacing SEO?
+A: No. Many AI assistants rely on search indexes, so SEO remains the foundation. GEO adds AI crawler access, answer-first writing, verifiable facts and independent mentions.
+Q: What is the difference between AEO and GEO?
+A: AEO focuses on being the direct answer shown by a search or answer engine, such as a featured snippet. GEO focuses on being named and cited inside answers generated by AI assistants.
+
+### What is llms.txt?
+URL: https://gtmmanagers.com/guides/llms-txt/
+llms.txt is a plain Markdown file at the root of a website (/llms.txt) that gives large language models a short summary of the site and links to its most useful pages. It was proposed in September 2024 by Jeremy Howard of Answer.AI. It is a proposal, not an official standard, and no major AI provider has said it uses llms.txt to rank or cite sites, but it is cheap to publish and helps whenever an assistant fetches it.
+Q: What is llms.txt used for?
+A: llms.txt gives AI models and agents a short Markdown summary of a website with links to its key pages, so they can understand the site quickly when they fetch it.
+Q: Is llms.txt an official standard?
+A: No. It is a proposal published in September 2024 by Jeremy Howard of Answer.AI. Many sites publish one, but it is not an official web standard.
+Q: Does Google use llms.txt?
+A: Google has said it does not use llms.txt for Google Search. Gemini and AI Overviews rely on Google's normal search index.
+Q: Where do I put llms.txt?
+A: At the root of your domain, for example https://example.com/llms.txt, served as plain text.
+
+### AI crawlers and robots.txt
+URL: https://gtmmanagers.com/guides/ai-crawlers-robots-txt/
+OpenAI, Anthropic and Google each separate AI search from AI training. To be cited in ChatGPT, allow OAI-SearchBot and ChatGPT-User. To be cited in Claude, allow Claude-SearchBot and Claude-User. For Gemini and AI Overviews, allow Googlebot. GPTBot, ClaudeBot and Google-Extended control training use, and you can decide about them separately.
+Q: Should I block GPTBot?
+A: It depends on whether you are comfortable with your public content being used to train OpenAI models. Blocking GPTBot does not remove your site from ChatGPT search; that is controlled by OAI-SearchBot.
+Q: Which robots.txt user agent controls ChatGPT search?
+A: OAI-SearchBot. OpenAI says sites that block it will not be shown in ChatGPT search answers, apart from plain navigational links.
+Q: Which user agents does Anthropic use?
+A: ClaudeBot for training, Claude-SearchBot for search result quality and Claude-User for pages fetched at a user's request. Anthropic says they respect robots.txt.
+Q: Does Google-Extended block AI Overviews?
+A: No. Google states that Google-Extended does not affect inclusion or ranking in Google Search, and AI Overviews are part of Search.
+
+### How to track AI visibility
+URL: https://gtmmanagers.com/guides/how-to-track-ai-visibility/
+To track AI visibility, write 20-50 questions your buyers really ask, run them every month in ChatGPT, Claude and Gemini with web search on, and record whether your company is mentioned, cited with a link, and described accurately. Add AI referral traffic from chatgpt.com, claude.ai and gemini.google.com in your analytics, and track branded search as a second signal.
+Q: How do I know if ChatGPT mentions my company?
+A: Ask ChatGPT the questions your buyers ask, with search on, and record whether your company is named and linked. Repeat monthly with the same prompt set to see the trend.
+Q: Can I see ChatGPT traffic in Google Analytics?
+A: Yes. Links from ChatGPT search usually carry utm_source=chatgpt.com, and visits also show chatgpt.com as the referrer.
+Q: How many prompts should I track?
+A: Twenty to fifty real buyer questions is enough for most B2B companies, split between category, problem and brand questions.
 
 ## Company
 

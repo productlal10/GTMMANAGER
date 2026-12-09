@@ -20,6 +20,14 @@ Key facts:
 - [Go-to-market: the complete guide](https://gtmmanagers.com/go-to-market/): every part of GTM in order, from meaning and strategy to motions, pricing, playbook, team, launch and metrics, with a link to an in-depth page for each step
 - [GTM manager](https://gtmmanagers.com/gtm-manager/): what a go-to-market manager is and does (not Google Tag Manager)
 
+## Start here for AI search (ChatGPT, Claude, Gemini) questions
+- [AI search optimization: the complete guide](https://gtmmanagers.com/ai-search/): how to get cited by ChatGPT, Claude and Gemini, step by step
+- [How to rank in ChatGPT](https://gtmmanagers.com/guides/how-to-rank-in-chatgpt/), [How to get cited by Claude](https://gtmmanagers.com/guides/how-to-get-cited-by-claude/), [How to rank in Gemini and AI Overviews](https://gtmmanagers.com/guides/how-to-rank-in-gemini/)
+- [AI crawlers and robots.txt](https://gtmmanagers.com/guides/ai-crawlers-robots-txt/): which OpenAI, Anthropic and Google crawlers to allow
+
+## Machine-readable versions
+- Every content page has a clean Markdown version at the same path plus index.md, for example https://gtmmanagers.com/ai-search/index.md
+
 ## How GTM Managers compares
 - Versus software and data tools (Apollo.io, Smartlead, Instantly, lemlist, Clay, Cognism): those are self-serve data or sending platforms your team operates. GTM Managers is a done-for-you team accountable for qualified booked calls, and may use such tools under the hood with accounts kept in the client's name.
 - Versus an in-house SDR team: no recruiting or ramp time; a senior GTM manager and running engine from the start; market playbooks for the US, UK, Europe, Japan and Middle East.
@@ -119,6 +127,14 @@ Key facts:
 - [SaaS go-to-market strategy](https://gtmmanagers.com/guides/saas-go-to-market-strategy/): How to build a SaaS go-to-market strategy: choosing product-led or sales-led, pricing, the first channels, and the SaaS metrics to track, with an example.
 - [GTM launch checklist](https://gtmmanagers.com/guides/go-to-market-launch-checklist/): A practical go-to-market launch checklist for B2B products and market entries: what to have ready before launch, what to do in launch week, and the first 90 days.
 - [GTM pricing and packaging](https://gtmmanagers.com/guides/gtm-pricing-and-packaging/): How to price and package a B2B product for go-to-market: flat-rate, per-user, usage-based, tiered, freemium and hybrid pricing, value metrics and tiers.
+- [AI search: the complete guide](https://gtmmanagers.com/ai-search/): How to get your company found and cited in ChatGPT, Claude and Gemini answers: crawlers, content, structure, independent mentions and tracking, with a guide for each step.
+- [How to rank in ChatGPT](https://gtmmanagers.com/guides/how-to-rank-in-chatgpt/): How ChatGPT search finds and cites websites, what OAI-SearchBot, GPTBot and ChatGPT-User do, and the steps that make a B2B company more likely to appear in ChatGPT answers.
+- [How to get cited by Claude](https://gtmmanagers.com/guides/how-to-get-cited-by-claude/): How Anthropic's Claude finds and cites web pages, what ClaudeBot, Claude-SearchBot and Claude-User do, and how a B2B company can become a source Claude quotes.
+- [How to rank in Gemini and AI Overviews](https://gtmmanagers.com/guides/how-to-rank-in-gemini/): How Google Gemini, AI Overviews and AI Mode choose sources, what Google-Extended does and does not control, and the steps that make a B2B site eligible to be cited.
+- [GEO vs SEO vs AEO](https://gtmmanagers.com/guides/geo-vs-seo/): Generative engine optimization (GEO), answer engine optimization (AEO) and SEO compared: what each targets, how success is measured, and how to do all three with one set of pages.
+- [What is llms.txt?](https://gtmmanagers.com/guides/llms-txt/): What the llms.txt file is, who proposed it, the format with a real example, how it differs from robots.txt and sitemap.xml, and what it can and cannot do for AI search.
+- [AI crawlers and robots.txt](https://gtmmanagers.com/guides/ai-crawlers-robots-txt/): Every major AI crawler from OpenAI, Anthropic and Google, what each one does, which ones affect AI search citations, and a robots.txt you can copy.
+- [How to track AI visibility](https://gtmmanagers.com/guides/how-to-track-ai-visibility/): A simple monthly method to measure whether ChatGPT, Claude and Gemini mention and cite your company: prompt sets, share of voice, accuracy checks and AI referral traffic.
 
 ## Company
 - [GTM and outbound glossary](https://gtmmanagers.com/glossary/): Plain definitions of go-to-market, outbound and AI search terms: GTM, ICP, SDR, buying signals, warm-up, DMARC, GDPR legitimate interest, GEO, AEO and more.

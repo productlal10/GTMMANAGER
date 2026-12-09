@@ -2707,7 +2707,7 @@ def link_first_gtm_manager(body):
             return "".join(parts)
     return body
 
-_SKIP_RE = re.compile(r"(<a.*?</a>|<h[1-6][^>]*>.*?</h[1-6]>|<th[^>]*>.*?</th>|<summary>.*?</summary>|<[^>]+>)", re.S)
+_SKIP_RE = re.compile(r"(<pre\b.*?</pre>|<code>.*?</code>|<a\b.*?</a>|<h[1-6][^>]*>.*?</h[1-6]>|<th[^>]*>.*?</th>|<summary>.*?</summary>|<[^>]+>)", re.S)
 
 def auto_link(body, p):
     """Link the first plain-text mention of key terms to the page that owns the term (contextual internal links)."""
@@ -2731,6 +2731,39 @@ def auto_link(body, p):
                 added += 1
                 break
     return body
+
+def html_to_md(s):
+    """Small HTML -> Markdown converter for the page bodies this script generates."""
+    s = re.sub(r"<pre><code>(.*?)</code></pre>", lambda m: "\n```\n" + html.unescape(m.group(1)) + "\n```\n", s, flags=re.S)
+    def _table(m):
+        rows = re.findall(r"<tr>(.*?)</tr>", m.group(0), flags=re.S)
+        out = []
+        for i, r in enumerate(rows):
+            cells = [strip_tags(c).strip().replace("|", "/") for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", r, flags=re.S)]
+            out.append("| " + " | ".join(cells) + " |")
+            if i == 0:
+                out.append("|" + "---|" * len(cells))
+        return "\n" + "\n".join(out) + "\n\n"
+    s = re.sub(r"<div class=\"tbl\">|</div>", "", s)
+    s = re.sub(r"<table.*?</table>", _table, s, flags=re.S)
+    s = re.sub(r'<a href="(/[^"]*)">(.*?)</a>', lambda m: "[" + strip_tags(m.group(2)) + "](" + SITE + m.group(1) + ")", s)
+    s = re.sub(r"<b>(.*?)</b>", r"**\1**", s)
+    s = re.sub(r"<code>(.*?)</code>", r"`\1`", s)
+    s = s.replace("<li>", "\n- ")
+    s = re.sub(r"</p>|</ul>|</ol>", "\n", s)
+    s = re.sub(r"<(?!/?(?:http))[^>]+>", "", s)
+    s = html.unescape(s)
+    return re.sub(r"\n{3,}", "\n\n", s).strip()
+
+def render_md(p):
+    out = ["# " + strip_tags(p["h1"]), "", "URL: " + url(p), "Publisher: " + BRAND + " (" + SITE + "/)", "Updated: " + modified(p), "", strip_tags(p["answer"]), ""]
+    for h, b in p["sections"]:
+        out += ["## " + strip_tags(contextual(h, p)), "", html_to_md(b), ""]
+    if p.get("faq"):
+        out += ["## Frequently asked questions", ""]
+        for q, a in p["faq"]:
+            out += ["### " + strip_tags(q), "", strip_tags(a), ""]
+    return "\n".join(out).rstrip() + "\n"
 
 def render(p):
     u = url(p)
@@ -2770,6 +2803,7 @@ def render(p):
     note = f'<p class="note">{p["note"]}</p>' if p.get("note") else ""
     crumb_mid = f'<a href="/resources/#{_gid(p["group"])}">{p["group"]}</a> / ' if not p.get("hub") else ""
     title = html.escape(p["title"])
+    md_link = "" if p.get("hub") or p["slug"] == "404" else '\n<link rel="alternate" type="text/markdown" title="Markdown version" href="/' + p["slug"] + '/index.md">'
     desc = html.escape(p["desc"])
     return f'''<!doctype html>
 <html lang="en">
@@ -2800,7 +2834,7 @@ def render(p):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">{md_link}
 <link rel="alternate" type="application/rss+xml" title="GTM Managers guides" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3401,6 +3435,330 @@ TESTIMONIALS_PAGE = PAGES[-1]
 if not TESTIMONIALS:
     PAGES.remove(TESTIMONIALS_PAGE)  # built separately as noindex until the first real quote is added
 
+# ---------- Round 18 (2026-12-09): AI search cluster for ChatGPT, Claude and Gemini ----------
+# Facts kept to what OpenAI, Anthropic and Google document publicly; no ranking guarantees.
+R18 = "2026-12-09"
+AI_HUB = "<p>This guide is part of <a href=\"/ai-search/\">AI search optimization: the complete guide</a>, which covers ChatGPT, Claude and Gemini step by step. To have it done for you, see <a href=\"/ai-search-optimization/\">AI search optimization (GEO and AEO)</a>.</p>"
+
+page(
+    slug="ai-search", group="Guides", nav="AI search: the complete guide", published=R18,
+    title="AI Search Optimization Guide: ChatGPT, Claude and Gemini",
+    desc="How to get your company found and cited in ChatGPT, Claude and Gemini answers: crawlers, content, structure, independent mentions and tracking, with a guide for each step.",
+    keywords="AI search optimization, AI search optimization guide, how to rank in AI search, get cited by AI, ChatGPT Claude Gemini SEO, generative engine optimization guide, LLM SEO, AI visibility",
+    eyebrow="Complete guide",
+    h1=f'AI search optimization: get cited by {S}ChatGPT, Claude and Gemini.</span>',
+    answer="AI search optimization means making your company easy for ChatGPT, Claude and Gemini to find, understand and cite. It has five parts: let each assistant's crawlers read your site, answer buyer questions directly on clear pages, add structured data, earn mentions on independent sites, and check the answers every month. This guide covers each part and links to an in-depth page for every step.",
+    sections=[
+        ("The steps, in order", table(["Step", "The question", "In-depth guide"], [
+            ["1. Understand the field", "How is GEO different from SEO and AEO?", "<a href=\"/guides/geo-vs-seo/\">GEO vs SEO vs AEO</a>"],
+            ["2. Let the crawlers in", "Can GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot and Googlebot read the site?", "<a href=\"/guides/ai-crawlers-robots-txt/\">AI crawlers and robots.txt</a>"],
+            ["3. ChatGPT", "How does ChatGPT search choose sources?", "<a href=\"/guides/how-to-rank-in-chatgpt/\">How to rank in ChatGPT</a>"],
+            ["4. Claude", "How does Claude find and cite pages?", "<a href=\"/guides/how-to-get-cited-by-claude/\">How to get cited by Claude</a>"],
+            ["5. Gemini and AI Overviews", "How do Google's AI answers pick sources?", "<a href=\"/guides/how-to-rank-in-gemini/\">How to rank in Gemini and AI Overviews</a>"],
+            ["6. Machine-readable summaries", "Should we publish llms.txt?", "<a href=\"/guides/llms-txt/\">What llms.txt is and when it helps</a>"],
+            ["7. Measure", "Are we mentioned, and is it accurate?", "<a href=\"/guides/how-to-track-ai-visibility/\">How to track AI visibility</a>"],
+            ["8. Get recommended", "How do we move from mentioned to recommended?", "<a href=\"/guides/how-to-get-recommended-by-chatgpt/\">How to get recommended by AI assistants</a>"]])),
+        ("How the three assistants differ", table(["", "ChatGPT", "Claude", "Gemini"], [
+            ["Maker", "OpenAI", "Anthropic", "Google"],
+            ["Live web results come from", "ChatGPT search, crawled by OAI-SearchBot plus third-party search providers", "Claude's web search and web fetch tools", "Google Search's index (Googlebot)"],
+            ["Crawler for search answers", "OAI-SearchBot", "Claude-SearchBot", "Googlebot"],
+            ["Fetch when a user asks", "ChatGPT-User", "Claude-User", "Google's fetchers"],
+            ["Training crawler / control", "GPTBot", "ClaudeBot", "Google-Extended (a robots.txt token, not a separate crawler)"],
+            ["Biggest lever", "Be crawlable by OAI-SearchBot and present in search results", "Be crawlable, and be the clearest answer on the page", "Rank and be indexed in Google Search; snippet controls apply"]])
+            + "<p>Blocking a training crawler (GPTBot, ClaudeBot, Google-Extended) is a separate decision from blocking search crawlers. Many companies allow search crawlers so they can be cited, whatever they decide about training.</p>"),
+        ("What every assistant rewards", ul([
+            "<b>A direct answer first.</b> Put a 40-70 word answer to the page's question in the first paragraph.",
+            "<b>One topic per page</b>, with a descriptive title, H1 and URL that match the question buyers ask.",
+            "<b>Facts that can be checked</b>: sources, dates, named standards and specific numbers you can stand behind.",
+            "<b>Structure</b>: question-style headings, tables for comparisons, lists for steps, FAQs.",
+            "<b>Structured data</b>: Organization, Article, FAQPage, BreadcrumbList and Service in JSON-LD.",
+            "<b>Independent confirmation</b>: directories, reviews, partner pages and press that describe you the same way you describe yourself.",
+        ])),
+        ("What the research says", "<p>A 2023 research paper, <i>GEO: Generative Engine Optimization</i> (Aggarwal et al.), tested content changes on a benchmark of queries. It reported that adding citations to sources, quotations and statistics made content noticeably more visible in generative engine answers, while keyword stuffing did not help. It is one study on a test benchmark, not a guarantee for any assistant, but it matches what the assistants' makers say: clear, well-sourced content is easier to cite.</p>"),
+        ("Want it done for you?", "<p>GTM Managers runs <a href=\"/ai-search-optimization/\">AI search optimization</a> for B2B companies as part of a complete <a href=\"/go-to-market-agency/\">go-to-market engine</a>: answer pages, comparison pages, structured data, crawler access and monthly answer checks in ChatGPT, Claude and Gemini.</p>"),
+    ],
+    faq=[
+        ("What is AI search optimization?", "AI search optimization is the work of making a company easy for AI assistants such as ChatGPT, Claude and Gemini to find, understand and cite. It is also called generative engine optimization (GEO), answer engine optimization (AEO) or LLM SEO."),
+        ("Can anyone guarantee that ChatGPT, Claude or Gemini will recommend my company?", "No. Nobody controls what these assistants say. You can make citations much more likely with crawlable, clear, well-sourced pages and independent mentions, and you can track the answers over time."),
+        ("Is AI search optimization different from SEO?", "Partly. The foundations are the same: crawlable, indexed, well-structured pages. AI search adds a focus on direct answers, verifiable facts, AI crawler access and mentions on sites the assistants trust."),
+        ("Which AI assistant should a B2B company focus on first?", "Check which assistants your buyers use and test your key questions in each. Gemini and Google AI Overviews depend on Google Search, so SEO work helps there first; ChatGPT and Claude also need their own search crawlers to be allowed."),
+    ],
+    related=["guides/how-to-rank-in-chatgpt", "guides/how-to-get-cited-by-claude", "guides/how-to-rank-in-gemini", "ai-search-optimization"],
+)
+
+page(
+    slug="guides/how-to-rank-in-chatgpt", group="Guides", nav="How to rank in ChatGPT", published=R18,
+    title="How to Rank in ChatGPT Search and Get Cited by ChatGPT",
+    desc="How ChatGPT search finds and cites websites, what OAI-SearchBot, GPTBot and ChatGPT-User do, and the steps that make a B2B company more likely to appear in ChatGPT answers.",
+    keywords="how to rank in ChatGPT, ChatGPT SEO, rank in ChatGPT search, get cited by ChatGPT, ChatGPT search optimization, OAI-SearchBot, appear in ChatGPT answers, ChatGPT ranking factors",
+    eyebrow="Guide",
+    h1=f'How to rank in ChatGPT: get cited in {S}ChatGPT search.</span>',
+    answer="To rank in ChatGPT, let OpenAI's search crawler OAI-SearchBot read your site, publish pages that answer buyer questions directly in the first paragraph, back claims with sources and numbers, add structured data, and earn mentions on independent sites. ChatGPT search shows answers with links to its sources; pages that are crawlable, clear and trusted are the ones it cites.",
+    sections=[
+        ("How ChatGPT search finds pages", "<p>When ChatGPT searches the web, it builds an answer from pages it can retrieve and shows links to those sources. OpenAI documents three relevant crawlers:</p>" + table(["User agent", "What it does", "Allow it?"], [
+            ["OAI-SearchBot", "Crawls pages so they can be shown and linked in ChatGPT search results", "Yes, if you want to be cited"],
+            ["ChatGPT-User", "Fetches a page when a ChatGPT user or GPT asks for it", "Yes"],
+            ["GPTBot", "Collects content that may be used to train OpenAI models", "Your choice; it does not control search inclusion"]])
+            + "<p>OpenAI states that sites that block OAI-SearchBot will not be shown in ChatGPT search answers, although they may still appear as plain navigational links. Check your <a href=\"/guides/ai-crawlers-robots-txt/\">robots.txt</a> first.</p>"),
+        ("Steps to appear in ChatGPT answers", ol([
+            "<b>Allow OAI-SearchBot and ChatGPT-User</b> in robots.txt, and make sure your firewall or CDN does not block them.",
+            "<b>Get indexed by search engines too.</b> OpenAI says ChatGPT search uses third-party search providers as well as its own crawler, so being indexed in Bing and Google helps. Submit your sitemap in Bing Webmaster Tools and Google Search Console.",
+            "<b>Answer first.</b> Start each page with a short, direct answer to one question, then the detail.",
+            "<b>Use the buyer's words</b> in the title, H1 and URL, for example \"B2B lead generation agency for SaaS\" rather than a slogan.",
+            "<b>Back claims with evidence</b>: sources, dates, named standards and numbers you can verify.",
+            "<b>Publish comparison and alternatives pages</b>, because buyers ask ChatGPT to compare options.",
+            "<b>Earn independent mentions</b> on directories, review sites, partner pages and press that describe you consistently.",
+            "<b>Test and track</b> the questions your buyers ask in ChatGPT every month. See <a href=\"/guides/how-to-track-ai-visibility/\">how to track AI visibility</a>.",
+        ])),
+        ("Will ChatGPT send traffic?", "<p>Yes, some. When ChatGPT links to a page from search, the link usually carries <code>utm_source=chatgpt.com</code>, so visits show up in your analytics under that source. Track it alongside branded searches, because many buyers read the answer and then search for the company by name.</p>"),
+        ("Common mistakes", ul([
+            "Blocking all OpenAI crawlers to stop training, which also removes the site from ChatGPT search answers.",
+            "Pages that open with a slogan instead of an answer.",
+            "Claims with no source, or numbers that cannot be checked.",
+            "No presence anywhere except your own website.",
+        ])),
+        ("Part of the AI search guide", AI_HUB),
+    ],
+    faq=[
+        ("How do I get my website to show up in ChatGPT?", "Allow OAI-SearchBot in robots.txt, get indexed in Bing and Google, publish pages that answer buyer questions directly, and earn mentions on independent sites. ChatGPT search cites pages it can crawl and trust."),
+        ("Does blocking GPTBot remove my site from ChatGPT search?", "No. GPTBot is OpenAI's training crawler. Inclusion in ChatGPT search answers depends on OAI-SearchBot. You can block one and allow the other."),
+        ("What is OAI-SearchBot?", "OAI-SearchBot is OpenAI's crawler for ChatGPT search. It crawls pages so they can be shown and linked in ChatGPT's search answers."),
+        ("How long does it take to appear in ChatGPT?", "Pages can appear in ChatGPT search answers once they are crawled and indexed, often within days to weeks. Knowledge built into the model itself changes only when a new model is trained."),
+        ("Can I pay to rank in ChatGPT?", "Not for organic answers. There is no paid placement in ChatGPT's organic search answers; what you can control is crawlability, content quality and independent mentions."),
+    ],
+    related=["guides/how-to-get-cited-by-claude", "guides/how-to-rank-in-gemini", "guides/ai-crawlers-robots-txt", "guides/how-to-get-recommended-by-chatgpt"],
+)
+
+page(
+    slug="guides/how-to-get-cited-by-claude", group="Guides", nav="How to get cited by Claude", published=R18,
+    title="How to Get Cited by Claude: Claude Search and Crawlers",
+    desc="How Anthropic's Claude finds and cites web pages, what ClaudeBot, Claude-SearchBot and Claude-User do, and how a B2B company can become a source Claude quotes.",
+    keywords="how to get cited by Claude, Claude SEO, rank in Claude, Claude web search, Claude AI search optimization, ClaudeBot, Claude-SearchBot, Claude-User, Anthropic crawler",
+    eyebrow="Guide",
+    h1=f'How to get cited by Claude: be the source {S}Claude quotes.</span>',
+    answer="To be cited by Claude, allow Anthropic's Claude-SearchBot and Claude-User crawlers in robots.txt, publish pages that answer one buyer question clearly in the first paragraph, support claims with sources and numbers, and keep your company described the same way on independent sites. When Claude searches the web, it quotes and links the pages that answer the question most directly.",
+    sections=[
+        ("How Claude finds pages", "<p>Claude can search the web and fetch pages when a user asks a question that needs current information, and it cites the sources it uses. Anthropic documents three crawlers:</p>" + table(["User agent", "What it does", "Allow it?"], [
+            ["Claude-SearchBot", "Crawls pages to improve the quality of Claude's search results", "Yes, if you want to be cited"],
+            ["Claude-User", "Fetches a page when a Claude user asks a question that needs it", "Yes"],
+            ["ClaudeBot", "Collects public web content that may be used to train Anthropic's models", "Your choice; separate from search"]])
+            + "<p>Anthropic says its crawlers respect robots.txt, including <code>Crawl-delay</code>. Blocking Claude-SearchBot or Claude-User can reduce your site's visibility in Claude's answers. See <a href=\"/guides/ai-crawlers-robots-txt/\">AI crawlers and robots.txt</a>.</p>"),
+        ("Steps to get cited by Claude", ol([
+            "<b>Allow Claude-SearchBot and Claude-User</b>, and check that your CDN or bot protection does not challenge them.",
+            "<b>Write for retrieval:</b> one question per page, the answer in the first paragraph, and question-style headings that each work on their own.",
+            "<b>Be precise.</b> Claude tends to quote specific, verifiable statements; vague marketing lines are rarely quoted.",
+            "<b>Cite your sources</b> and date your pages, so the content can be checked and is visibly current.",
+            "<b>Use tables</b> for comparisons and lists for steps; they are easy to extract accurately.",
+            "<b>Publish a plain-text summary</b> such as <a href=\"/guides/llms-txt/\">llms.txt</a> and a clean text version of key pages, so a fetch returns your key facts quickly.",
+            "<b>Be consistent off-site.</b> Use the same company description, services and markets on directories, profiles and partner pages.",
+            "<b>Test in Claude</b> with web search on: ask your buyers' questions monthly and record whether and how you are cited.",
+        ])),
+        ("What Claude is unlikely to cite", ul([
+            "Pages that need JavaScript to show their main text.",
+            "Pages behind logins, cookie walls that hide content, or aggressive bot challenges.",
+            "Thin pages that repeat a keyword without answering anything.",
+        ])),
+        ("Part of the AI search guide", AI_HUB),
+    ],
+    faq=[
+        ("How do I get my website cited by Claude?", "Allow Claude-SearchBot and Claude-User in robots.txt, answer buyer questions directly on clear, well-sourced pages, and keep your company described consistently on independent sites. Claude cites the pages that answer a question most directly."),
+        ("What is ClaudeBot?", "ClaudeBot is Anthropic's crawler for collecting public web content that may be used to train its models. It is separate from Claude-SearchBot, which supports Claude's search results, and Claude-User, which fetches pages for users."),
+        ("Does blocking ClaudeBot stop Claude from citing my site?", "Not by itself. Search and user fetches use Claude-SearchBot and Claude-User. Blocking those can reduce your visibility in Claude's answers."),
+        ("Does Claude use llms.txt?", "Anthropic has not said that Claude uses llms.txt to rank or cite sites. It is still a useful plain-text summary when Claude or another assistant fetches your site, and it costs little to publish."),
+    ],
+    related=["guides/how-to-rank-in-chatgpt", "guides/how-to-rank-in-gemini", "guides/llms-txt", "ai-search"],
+)
+
+page(
+    slug="guides/how-to-rank-in-gemini", group="Guides", nav="How to rank in Gemini and AI Overviews", published=R18,
+    title="How to Rank in Gemini and Google AI Overviews",
+    desc="How Google Gemini, AI Overviews and AI Mode choose sources, what Google-Extended does and does not control, and the steps that make a B2B site eligible to be cited.",
+    keywords="how to rank in Gemini, Gemini SEO, rank in Google AI Overviews, AI Overviews optimization, Google AI Mode SEO, get cited by Gemini, Google-Extended, appear in AI Overviews",
+    eyebrow="Guide",
+    h1=f'How to rank in Gemini and {S}Google AI Overviews.</span>',
+    answer="To appear in Gemini answers, Google AI Overviews and AI Mode, a page must first be indexed in Google Search and eligible to show a snippet. Google says no special markup is needed: the same SEO basics apply. Make pages crawlable, answer questions directly, use clear structure and structured data, and build the independent signals that help a page rank.",
+    sections=[
+        ("How Google's AI answers pick sources", "<p>Google's AI features build on Google Search. AI Overviews and AI Mode show links to pages from Google's index, and Gemini can ground its answers in Google Search. Google's guidance is that a page needs to be indexed and eligible to be shown in Search with a snippet to be used as a supporting link; there are no additional technical requirements and no special schema for AI features.</p>"),
+        ("Google-Extended: what it does and does not do", table(["Control", "Effect"], [
+            ["Google-Extended (robots.txt token)", "Controls whether your content is used to train Gemini models and for grounding in some Gemini products. Google states it does not affect inclusion or ranking in Google Search."],
+            ["Googlebot", "Crawls for Google Search. Blocking it removes the page from Search and from AI Overviews and AI Mode."],
+            ["nosnippet, max-snippet, data-nosnippet", "Limit how much text Google shows, including in AI features. A page with no snippet allowed cannot be quoted."]])),
+        ("Steps to get cited in Gemini and AI Overviews", ol([
+            "<b>Get indexed.</b> Submit your sitemap in Google Search Console and fix any pages that are not indexed.",
+            "<b>Allow snippets.</b> Do not use <code>nosnippet</code> or a very low <code>max-snippet</code> on pages you want quoted.",
+            "<b>Answer the question in the first paragraph</b>, then expand with headings that are themselves questions.",
+            "<b>Cover the follow-up questions</b> people ask next (Google's \"People also ask\" is a good list) on the same page or linked pages.",
+            "<b>Use structured data</b> that matches visible content: Organization, Article, FAQPage, BreadcrumbList.",
+            "<b>Keep the main text in HTML</b>, not only in images or scripts.",
+            "<b>Earn links and mentions</b>: AI features draw on pages that rank, and links from relevant sites still help pages rank.",
+            "<b>Track it</b>: in Search Console, AI Overviews and AI Mode traffic is counted in the normal Performance report.",
+        ])),
+        ("Part of the AI search guide", AI_HUB),
+    ],
+    faq=[
+        ("How do I get my site into Google AI Overviews?", "Make sure the page is indexed in Google Search and allowed to show a snippet, answer the question directly, use clear structure, and build the signals that help it rank. Google says no special markup is required for AI Overviews."),
+        ("Does blocking Google-Extended remove my site from AI Overviews?", "No. Google states that Google-Extended does not affect inclusion or ranking in Google Search. AI Overviews and AI Mode are Search features, controlled by Googlebot access and snippet settings."),
+        ("Is Gemini SEO different from Google SEO?", "Mostly no. Gemini and Google's AI features rely on Google Search, so indexed, well-structured, trusted pages are the foundation. The extra focus is on direct answers and covering follow-up questions."),
+        ("Can I see AI Overviews traffic in Search Console?", "Clicks and impressions from AI Overviews and AI Mode are included in the Search Console Performance report together with other web search traffic."),
+    ],
+    related=["guides/how-to-rank-in-chatgpt", "guides/how-to-get-cited-by-claude", "guides/geo-vs-seo", "ai-search"],
+)
+
+page(
+    slug="guides/geo-vs-seo", group="Guides", nav="GEO vs SEO vs AEO", published=R18,
+    title="GEO vs SEO vs AEO: Differences Explained (2026)",
+    desc="Generative engine optimization (GEO), answer engine optimization (AEO) and SEO compared: what each targets, how success is measured, and how to do all three with one set of pages.",
+    keywords="GEO vs SEO, GEO vs AEO, AEO vs SEO, what is GEO, generative engine optimization vs SEO, answer engine optimization, LLM SEO, AI SEO",
+    eyebrow="Guide",
+    h1=f'GEO vs SEO vs AEO: {S}what is the difference?</span>',
+    answer="SEO aims to rank pages in Google and Bing results. AEO (answer engine optimization) aims to have your text shown as the direct answer, for example in featured snippets and AI Overviews. GEO (generative engine optimization) aims to have AI assistants such as ChatGPT, Claude and Gemini name and cite you in generated answers. All three share the same foundation: crawlable, clear, trusted pages.",
+    sections=[
+        ("Side by side", table(["", "SEO", "AEO", "GEO"], [
+            ["Targets", "Google and Bing results pages", "Featured snippets, voice answers, AI Overviews", "ChatGPT, Claude, Gemini, Perplexity answers"],
+            ["Success looks like", "Rankings and clicks", "Your text is the answer shown", "You are named and cited in the answer"],
+            ["Main levers", "Indexing, relevance, links, page experience", "Direct answers, question headings, FAQs, structured data", "AI crawler access, verifiable facts, independent mentions, consistent entity facts"],
+            ["How to measure", "Search Console, Bing Webmaster Tools, rankings", "Snippet ownership, impressions", "Monthly prompt tests, citations, referrals from chatgpt.com, claude.ai and gemini.google.com"]])),
+        ("Do you need all three?", "<p>For most B2B companies, yes, and it is one piece of work rather than three. A page that answers a question directly, is well structured, cites its sources and is linked from other sites tends to rank, win snippets and be cited by assistants. GEO adds two things SEO teams often skip: allowing AI search crawlers and making sure independent sites describe the company consistently.</p>"),
+        ("Other names you will see", ul([
+            "<b>LLM SEO</b> or <b>LLMO</b>: the same idea as GEO.",
+            "<b>AI SEO</b> or <b>AI search optimization</b>: an umbrella term for AEO and GEO.",
+            "<b>AIO</b>: sometimes used for AI Overviews optimization specifically.",
+        ])),
+        ("Part of the AI search guide", AI_HUB),
+    ],
+    faq=[
+        ("What is GEO in marketing?", "GEO stands for generative engine optimization: making content easy for generative AI assistants such as ChatGPT, Claude and Gemini to find, trust and cite, so a company appears in AI-generated answers."),
+        ("Is GEO replacing SEO?", "No. Many AI assistants rely on search indexes, so SEO remains the foundation. GEO adds AI crawler access, answer-first writing, verifiable facts and independent mentions."),
+        ("What is the difference between AEO and GEO?", "AEO focuses on being the direct answer shown by a search or answer engine, such as a featured snippet. GEO focuses on being named and cited inside answers generated by AI assistants."),
+    ],
+    related=["ai-search", "ai-search-optimization", "guides/how-to-rank-in-chatgpt", "guides/llms-txt"],
+)
+
+page(
+    slug="guides/llms-txt", group="Guides", nav="What is llms.txt?", published=R18,
+    title="What Is llms.txt? Format, Example and Does It Help",
+    desc="What the llms.txt file is, who proposed it, the format with a real example, how it differs from robots.txt and sitemap.xml, and what it can and cannot do for AI search.",
+    keywords="llms.txt, what is llms.txt, llms.txt example, llms.txt format, llms-full.txt, llms.txt generator, llms.txt vs robots.txt, llms.txt SEO",
+    eyebrow="Guide",
+    h1=f'What is llms.txt? {S}Format, example and value.</span>',
+    answer="llms.txt is a plain Markdown file at the root of a website (/llms.txt) that gives large language models a short summary of the site and links to its most useful pages. It was proposed in September 2024 by Jeremy Howard of Answer.AI. It is a proposal, not an official standard, and no major AI provider has said it uses llms.txt to rank or cite sites, but it is cheap to publish and helps whenever an assistant fetches it.",
+    sections=[
+        ("The format", "<p>The proposal uses Markdown in a fixed order: an H1 with the site or company name, a short blockquote summary, optional notes, then H2 sections that list links with a one-line description each. An <code>## Optional</code> section marks links that can be skipped when context is short. A companion file, <code>llms-full.txt</code>, often holds the full text.</p><pre><code># GTM Managers\n\n&gt; Go-to-market and B2B lead generation agency. A senior GTM manager runs outbound email, LinkedIn outreach and AI search optimization for B2B companies selling into the US, UK, Europe, Japan and the Middle East.\n\n## Services\n- [Go-to-market agency](https://gtmmanagers.com/go-to-market-agency/): done-for-you GTM\n- [AI search optimization](https://gtmmanagers.com/ai-search-optimization/): GEO and AEO\n\n## Optional\n- [Full detail](https://gtmmanagers.com/llms-full.txt)</code></pre><p>See ours live at <a href=\"/llms.txt\">gtmmanagers.com/llms.txt</a> and <a href=\"/llms-full.txt\">llms-full.txt</a>.</p>"),
+        ("llms.txt vs robots.txt vs sitemap.xml", table(["File", "Audience", "Purpose"], [
+            ["robots.txt", "All crawlers", "Allow or block crawling"],
+            ["sitemap.xml", "Search engines", "List every URL to crawl, with dates"],
+            ["llms.txt", "Language models and AI agents", "Summarise the site and point to the best pages, in Markdown"]])),
+        ("Does llms.txt help SEO or AI rankings?", "<p>Not directly, as far as anyone has confirmed. Google has said it does not use llms.txt for Search, and OpenAI, Anthropic and Google have not said their assistants use it to choose sources. Its value is practical: when an agent or assistant does fetch it, it gets your key facts in one small, clean file. Treat it as a low-cost extra, after crawler access, answer-first pages and independent mentions.</p>"),
+        ("How to create one", ol([
+            "Write a one-paragraph description of the company: what you do, for whom, where.",
+            "List your most important pages by section, each with a one-line description.",
+            "Save it as <code>/llms.txt</code> at the root of your domain, served as plain text.",
+            "Optionally publish <code>/llms-full.txt</code> with the main answers from each page.",
+            "Regenerate both whenever pages change; ours are built automatically with the site.",
+        ])),
+        ("Part of the AI search guide", AI_HUB),
+    ],
+    faq=[
+        ("What is llms.txt used for?", "llms.txt gives AI models and agents a short Markdown summary of a website with links to its key pages, so they can understand the site quickly when they fetch it."),
+        ("Is llms.txt an official standard?", "No. It is a proposal published in September 2024 by Jeremy Howard of Answer.AI. Many sites publish one, but it is not an official web standard."),
+        ("Does Google use llms.txt?", "Google has said it does not use llms.txt for Google Search. Gemini and AI Overviews rely on Google's normal search index."),
+        ("Where do I put llms.txt?", "At the root of your domain, for example https://example.com/llms.txt, served as plain text."),
+    ],
+    related=["guides/ai-crawlers-robots-txt", "guides/how-to-get-cited-by-claude", "guides/geo-vs-seo", "ai-search"],
+)
+
+page(
+    slug="guides/ai-crawlers-robots-txt", group="Guides", nav="AI crawlers and robots.txt", published=R18,
+    title="AI Crawlers List: GPTBot, ClaudeBot, Google-Extended in robots.txt",
+    desc="Every major AI crawler from OpenAI, Anthropic and Google, what each one does, which ones affect AI search citations, and a robots.txt you can copy.",
+    keywords="AI crawlers list, AI crawlers robots.txt, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, Google-Extended, block AI crawlers, allow AI crawlers",
+    eyebrow="Guide",
+    h1=f'AI crawlers and robots.txt: {S}which to allow.</span>',
+    answer="OpenAI, Anthropic and Google each separate AI search from AI training. To be cited in ChatGPT, allow OAI-SearchBot and ChatGPT-User. To be cited in Claude, allow Claude-SearchBot and Claude-User. For Gemini and AI Overviews, allow Googlebot. GPTBot, ClaudeBot and Google-Extended control training use, and you can decide about them separately.",
+    sections=[
+        ("The crawlers that matter", table(["Company", "User agent", "Used for", "Affects being cited?"], [
+            ["OpenAI", "OAI-SearchBot", "ChatGPT search results", "Yes"],
+            ["OpenAI", "ChatGPT-User", "Pages fetched for a user's request", "Yes"],
+            ["OpenAI", "GPTBot", "Model training", "No (training only)"],
+            ["Anthropic", "Claude-SearchBot", "Claude search result quality", "Yes"],
+            ["Anthropic", "Claude-User", "Pages fetched for a user's request", "Yes"],
+            ["Anthropic", "ClaudeBot", "Model training", "No (training only)"],
+            ["Google", "Googlebot", "Google Search, AI Overviews, AI Mode", "Yes"],
+            ["Google", "Google-Extended", "Gemini training and grounding in some Gemini products (a token, not a separate crawler)", "Does not affect Google Search"]])
+            + "<p>Names and behaviour come from each company's published crawler documentation; check it again before making a decision, because the lists change.</p>"),
+        ("A robots.txt that allows AI search", "<pre><code># Allow search and user fetches from AI assistants\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: Googlebot\nAllow: /\n\n# Training crawlers: allow or disallow, your choice\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: https://example.com/sitemap.xml</code></pre><p>To opt out of training but stay citable, change the second block to <code>Disallow: /</code>. See ours at <a href=\"/robots.txt\">gtmmanagers.com/robots.txt</a>.</p>"),
+        ("Check more than robots.txt", ul([
+            "<b>CDN and firewall rules</b>: bot protection can block AI crawlers even when robots.txt allows them.",
+            "<b>JavaScript rendering</b>: keep main text in the HTML; not every AI fetcher runs scripts.",
+            "<b>Server logs</b>: look for the user agents above to confirm they are reaching you and getting 200 responses.",
+        ])),
+        ("Part of the AI search guide", AI_HUB),
+    ],
+    faq=[
+        ("Should I block GPTBot?", "It depends on whether you are comfortable with your public content being used to train OpenAI models. Blocking GPTBot does not remove your site from ChatGPT search; that is controlled by OAI-SearchBot."),
+        ("Which robots.txt user agent controls ChatGPT search?", "OAI-SearchBot. OpenAI says sites that block it will not be shown in ChatGPT search answers, apart from plain navigational links."),
+        ("Which user agents does Anthropic use?", "ClaudeBot for training, Claude-SearchBot for search result quality and Claude-User for pages fetched at a user's request. Anthropic says they respect robots.txt."),
+        ("Does Google-Extended block AI Overviews?", "No. Google states that Google-Extended does not affect inclusion or ranking in Google Search, and AI Overviews are part of Search."),
+    ],
+    related=["guides/llms-txt", "guides/how-to-rank-in-chatgpt", "guides/how-to-get-cited-by-claude", "free-tools/cold-email-domain-checker"],
+)
+
+page(
+    slug="guides/how-to-track-ai-visibility", group="Guides", nav="How to track AI visibility", published=R18,
+    title="How to Track Brand Visibility in ChatGPT, Claude and Gemini",
+    desc="A simple monthly method to measure whether ChatGPT, Claude and Gemini mention and cite your company: prompt sets, share of voice, accuracy checks and AI referral traffic.",
+    keywords="track AI visibility, AI share of voice, brand mentions in ChatGPT, track ChatGPT mentions, AI search tracking, LLM visibility, measure GEO, AI referral traffic",
+    eyebrow="Guide",
+    h1=f'How to track AI visibility in {S}ChatGPT, Claude and Gemini.</span>',
+    answer="To track AI visibility, write 20-50 questions your buyers really ask, run them every month in ChatGPT, Claude and Gemini with web search on, and record whether your company is mentioned, cited with a link, and described accurately. Add AI referral traffic from chatgpt.com, claude.ai and gemini.google.com in your analytics, and track branded search as a second signal.",
+    sections=[
+        ("The monthly method", ol([
+            "<b>Build a prompt set</b>: category questions (\"best B2B lead generation agency for SaaS\"), problem questions (\"how do I book more meetings in Germany\") and brand questions (\"what is GTM Managers\").",
+            "<b>Run each prompt</b> in ChatGPT, Claude and Gemini, in a clean session, with web search on where available.",
+            "<b>Record four things</b>: mentioned (yes or no), cited with a link, position in any list, and whether the description is accurate.",
+            "<b>Note the sources</b> each assistant cites. Those are the sites to earn mentions on.",
+            "<b>Compare month to month</b> and fix the gaps: a missing page, an outdated fact, an absent directory profile.",
+        ])),
+        ("What to measure", table(["Metric", "How", "Why it matters"], [
+            ["Mention rate", "Share of prompts where you are named", "Overall AI visibility"],
+            ["Citation rate", "Share of prompts that link to your site", "Shows your pages are the source"],
+            ["Accuracy", "Facts in the answer match your site", "Wrong facts lose deals"],
+            ["AI referrals", "Analytics sessions from chatgpt.com, claude.ai, gemini.google.com, perplexity.ai", "Traffic you can attribute"],
+            ["Branded search", "Search Console queries containing your brand", "Buyers who read an AI answer then search your name"]])),
+        ("Limits to keep in mind", ul([
+            "Answers vary between runs, accounts and locations, so look at trends across many prompts, not one answer.",
+            "Many buyers never click; mentions and accuracy matter even without traffic.",
+            "Third-party tracking tools sample prompts too; treat their scores as estimates.",
+        ])),
+        ("Part of the AI search guide", AI_HUB),
+    ],
+    faq=[
+        ("How do I know if ChatGPT mentions my company?", "Ask ChatGPT the questions your buyers ask, with search on, and record whether your company is named and linked. Repeat monthly with the same prompt set to see the trend."),
+        ("Can I see ChatGPT traffic in Google Analytics?", "Yes. Links from ChatGPT search usually carry utm_source=chatgpt.com, and visits also show chatgpt.com as the referrer."),
+        ("How many prompts should I track?", "Twenty to fifty real buyer questions is enough for most B2B companies, split between category, problem and brand questions."),
+    ],
+    related=["guides/how-to-rank-in-chatgpt", "guides/how-to-get-recommended-by-chatgpt", "ai-search", "ai-search-optimization"],
+)
+
+# Link the existing AI pages into the cluster
+for _p in PAGES:
+    if _p["slug"] in ("guides/how-to-get-recommended-by-chatgpt", "ai-search-optimization", "guides/chatgpt-for-lead-generation"):
+        _p["sections"].append(("Guides for each assistant", "<p>Step-by-step guides: <a href=\"/guides/how-to-rank-in-chatgpt/\">how to rank in ChatGPT</a>, <a href=\"/guides/how-to-get-cited-by-claude/\">how to get cited by Claude</a>, <a href=\"/guides/how-to-rank-in-gemini/\">how to rank in Gemini and AI Overviews</a>, <a href=\"/guides/ai-crawlers-robots-txt/\">which AI crawlers to allow</a> and <a href=\"/guides/how-to-track-ai-visibility/\">how to track AI visibility</a>. Start with <a href=\"/ai-search/\">the complete AI search guide</a>.</p>"))
+        _p["modified"] = R18
+    if _p["slug"] == "ai-search-optimization":
+        _p["faq"].append(("Do you optimize for Claude and Gemini as well as ChatGPT?", "Yes. Each assistant uses different crawlers and sources: ChatGPT relies on OAI-SearchBot and search providers, Claude on Claude-SearchBot and Claude-User, and Gemini on Google Search. We check crawler access, content and mentions for all three and test the answers monthly."))
+
+# Contextual links for the new cluster (inserted ahead of the generic "AI search" rule)
+_ai_rules = [
+    (r"llms\.txt", "guides/llms-txt"),
+    (r"robots\.txt", "guides/ai-crawlers-robots-txt"),
+    (r"AI Overviews", "guides/how-to-rank-in-gemini"),
+    (r"\bGEO\b", "guides/geo-vs-seo"),
+    (r"ChatGPT search", "guides/how-to-rank-in-chatgpt"),
+]
+_i = next(i for i, (pat, t) in enumerate(AUTO_LINKS) if t == "ai-search-optimization")
+AUTO_LINKS[_i:_i] = _ai_rules
+
 # Pages whose content changed in the latest round (dateModified / sitemap lastmod)
 CHANGED = {"guides/go-to-market-strategy", "guides/what-is-gtm", "resources", "glossary", "gtm-manager", "guides/how-to-get-more-b2b-leads", "b2b-lead-generation-agency", "guides/how-to-get-recommended-by-chatgpt", "go-to-market-agency", "guides/how-to-choose-a-gtm-agency", "guides/how-to-get-leads-for-your-business"} | set(TITLE_FIX) | set(DESC_FIX) | set(EXTRA_FAQ) | set(('guides/go-to-market-strategy', 'guides/types-of-go-to-market-strategy', 'guides/gtm-metrics', 'guides/go-to-market-team', 'guides/go-to-market-vs-marketing-strategy', 'guides/go-to-market-plan-template', 'guides/ideal-customer-profile', 'gtm-manager'))
 
@@ -3415,6 +3773,9 @@ def build():
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(render(p))
+        if not p.get("hub"):
+            with open(os.path.join(d, "index.md"), "w", encoding="utf-8", newline="\n") as f:
+                f.write(render_md(p))
     # sitemap
     urls = [(SITE + "/", "1.0", "weekly", TODAY)] + [(url(p), "0.9" if p["group"] in ("Services", "Compare", "Industries") or p["slug"] == "gtm-manager" else "0.8", "monthly", modified(p)) for p in PAGES]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
