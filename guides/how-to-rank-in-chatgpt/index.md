@@ -21,7 +21,7 @@ OpenAI states that sites that block OAI-SearchBot will not be shown in ChatGPT s
 ## Steps to appear in ChatGPT answers
 
 - **Allow OAI-SearchBot and ChatGPT-User** in robots.txt, and make sure your firewall or CDN does not block them.
-- **Get indexed by search engines too.** OpenAI says ChatGPT search uses third-party search providers as well as its own crawler, so being indexed in Bing and Google helps. Submit your sitemap in Bing Webmaster Tools and Google Search Console.
+- **Get indexed by search engines too.** OpenAI says ChatGPT search sometimes partners with other search providers, so being indexed in Bing and Google is a sensible safeguard. Submit your sitemap in Bing Webmaster Tools and Google Search Console.
 - **Answer first.** Start each page with a short, direct answer to one question, then the detail.
 - **Use the buyer's words** in the title, H1 and URL, for example "B2B lead generation agency for SaaS" rather than a slogan.
 - **Back claims with evidence**: sources, dates, named standards and numbers you can verify.
@@ -44,6 +44,13 @@ Yes, some. When ChatGPT links to a page from search, the link usually carries `u
 
 This guide is part of [AI search optimization: the complete guide](https://gtmmanagers.com/ai-search/), which covers ChatGPT, Claude and Gemini step by step. To have it done for you, see [AI search optimization (GEO and AEO)](https://gtmmanagers.com/ai-search-optimization/).
 
+## Sources
+
+Checked on 2026-12-09 against each company's own documentation:
+
+- OpenAI: Overview of OpenAI crawlers
+- OpenAI Help Center: Searching the web with ChatGPT
+
 ## Frequently asked questions
 
 ### How do I get my website to show up in ChatGPT?
@@ -64,4 +71,4 @@ Pages can appear in ChatGPT search answers once they are crawled and indexed, of
 
 ### Can I pay to rank in ChatGPT?
 
-Not for organic answers. There is no paid placement in ChatGPT's organic search answers; what you can control is crawlability, content quality and independent mentions.
+Treat advertising as separate from being cited. Citations in ChatGPT's answers come from pages it can crawl and trust, so focus on what you control: crawlability, content quality and independent mentions.

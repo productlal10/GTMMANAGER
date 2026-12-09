@@ -34,7 +34,7 @@ See ours live at [gtmmanagers.com/llms.txt](https://gtmmanagers.com/llms.txt) an
 
 ## Does llms.txt help SEO or AI rankings?
 
-Not directly, as far as anyone has confirmed. Google has said it does not use llms.txt for Search, and OpenAI, Anthropic and Google have not said their assistants use it to choose sources. Its value is practical: when an agent or assistant does fetch it, it gets your key facts in one small, clean file. Treat it as a low-cost extra, after crawler access, answer-first pages and independent mentions.
+Not directly, as far as anyone has confirmed. OpenAI, Anthropic and Google do not list llms.txt in their crawler or AI search documentation, and Google's guide to AI features says no special files or markup are needed. Its value is practical: when an agent or assistant does fetch it, it gets your key facts in one small, clean file. Treat it as a low-cost extra, after crawler access, answer-first pages and independent mentions.
 
 ## How to create one
 
@@ -48,6 +48,13 @@ Not directly, as far as anyone has confirmed. Google has said it does not use ll
 
 This guide is part of [AI search optimization: the complete guide](https://gtmmanagers.com/ai-search/), which covers ChatGPT, Claude and Gemini step by step. To have it done for you, see [AI search optimization (GEO and AEO)](https://gtmmanagers.com/ai-search-optimization/).
 
+## Sources
+
+Checked on 2026-12-09 against each company's own documentation:
+
+- llmstxt.org: The /llms.txt file (proposal by Jeremy Howard, 2024)
+- Google Search Central: AI features and your website
+
 ## Frequently asked questions
 
 ### What is llms.txt used for?
@@ -60,7 +67,7 @@ No. It is a proposal published in September 2024 by Jeremy Howard of Answer.AI. 
 
 ### Does Google use llms.txt?
 
-Google has said it does not use llms.txt for Google Search. Gemini and AI Overviews rely on Google's normal search index.
+Google does not mention llms.txt in its guidance for AI features. It says AI Overviews and AI Mode use pages that are indexed and eligible for a snippet in Google Search, with no special markup required.
 
 ### Where do I put llms.txt?
 

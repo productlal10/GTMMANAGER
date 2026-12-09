@@ -41,6 +41,15 @@ GTM Managers runs [AI search optimization](https://gtmmanagers.com/ai-search-opt
 
 Step-by-step guides: [how to rank in ChatGPT](https://gtmmanagers.com/guides/how-to-rank-in-chatgpt/), [how to get cited by Claude](https://gtmmanagers.com/guides/how-to-get-cited-by-claude/), [how to rank in Gemini and AI Overviews](https://gtmmanagers.com/guides/how-to-rank-in-gemini/), [which AI crawlers to allow](https://gtmmanagers.com/guides/ai-crawlers-robots-txt/) and [how to track AI visibility](https://gtmmanagers.com/guides/how-to-track-ai-visibility/). Start with [the complete AI search guide](https://gtmmanagers.com/ai-search/).
 
+## Sources
+
+Checked on 2026-12-09 against each company's own documentation:
+
+- OpenAI: Overview of OpenAI crawlers
+- Anthropic: Does Anthropic crawl data from the web, and how can site owners block the crawler?
+- Google Search Central: AI features and your website
+- Aggarwal et al.: GEO: Generative Engine Optimization (KDD 2024)
+
 ## Frequently asked questions
 
 ### How long does it take to appear in ChatGPT answers?

@@ -27,11 +27,19 @@ Google's AI features build on Google Search. AI Overviews and AI Mode show links
 - **Use structured data** that matches visible content: Organization, Article, FAQPage, BreadcrumbList.
 - **Keep the main text in HTML**, not only in images or scripts.
 - **Earn links and mentions**: AI features draw on pages that rank, and links from relevant sites still help pages rank.
-- **Track it**: in Search Console, AI Overviews and AI Mode traffic is counted in the normal Performance report.
+- **Track it**: Google's AI features guide points to Search Console reporting for generative AI features; check it alongside the Performance report.
 
 ## Part of the AI search guide
 
 This guide is part of [AI search optimization: the complete guide](https://gtmmanagers.com/ai-search/), which covers ChatGPT, Claude and Gemini step by step. To have it done for you, see [AI search optimization (GEO and AEO)](https://gtmmanagers.com/ai-search-optimization/).
+
+## Sources
+
+Checked on 2026-12-09 against each company's own documentation:
+
+- Google Search Central: AI features and your website
+- Google: How the Google-Extended product token works
+- Google: List of Google's common crawlers
 
 ## Frequently asked questions
 
@@ -49,4 +57,4 @@ Mostly no. Gemini and Google's AI features rely on Google Search, so indexed, we
 
 ### Can I see AI Overviews traffic in Search Console?
 
-Clicks and impressions from AI Overviews and AI Mode are included in the Search Console Performance report together with other web search traffic.
+Google's guide to AI features points site owners to Search Console reporting for generative AI features. Check that report together with the standard Performance report.

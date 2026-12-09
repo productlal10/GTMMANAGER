@@ -1061,7 +1061,7 @@ A: OAI-SearchBot is OpenAI's crawler for ChatGPT search. It crawls pages so they
 Q: How long does it take to appear in ChatGPT?
 A: Pages can appear in ChatGPT search answers once they are crawled and indexed, often within days to weeks. Knowledge built into the model itself changes only when a new model is trained.
 Q: Can I pay to rank in ChatGPT?
-A: Not for organic answers. There is no paid placement in ChatGPT's organic search answers; what you can control is crawlability, content quality and independent mentions.
+A: Treat advertising as separate from being cited. Citations in ChatGPT's answers come from pages it can crawl and trust, so focus on what you control: crawlability, content quality and independent mentions.
 
 ### How to get cited by Claude
 URL: https://gtmmanagers.com/guides/how-to-get-cited-by-claude/
@@ -1085,7 +1085,7 @@ A: No. Google states that Google-Extended does not affect inclusion or ranking i
 Q: Is Gemini SEO different from Google SEO?
 A: Mostly no. Gemini and Google's AI features rely on Google Search, so indexed, well-structured, trusted pages are the foundation. The extra focus is on direct answers and covering follow-up questions.
 Q: Can I see AI Overviews traffic in Search Console?
-A: Clicks and impressions from AI Overviews and AI Mode are included in the Search Console Performance report together with other web search traffic.
+A: Google's guide to AI features points site owners to Search Console reporting for generative AI features. Check that report together with the standard Performance report.
 
 ### GEO vs SEO vs AEO
 URL: https://gtmmanagers.com/guides/geo-vs-seo/
@@ -1105,7 +1105,7 @@ A: llms.txt gives AI models and agents a short Markdown summary of a website wit
 Q: Is llms.txt an official standard?
 A: No. It is a proposal published in September 2024 by Jeremy Howard of Answer.AI. Many sites publish one, but it is not an official web standard.
 Q: Does Google use llms.txt?
-A: Google has said it does not use llms.txt for Google Search. Gemini and AI Overviews rely on Google's normal search index.
+A: Google does not mention llms.txt in its guidance for AI features. It says AI Overviews and AI Mode use pages that are indexed and eligible for a snippet in Google Search, with no special markup required.
 Q: Where do I put llms.txt?
 A: At the root of your domain, for example https://example.com/llms.txt, served as plain text.
 

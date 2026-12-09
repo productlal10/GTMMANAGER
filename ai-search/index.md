@@ -24,7 +24,7 @@ AI search optimization means making your company easy for ChatGPT, Claude and Ge
 |  | ChatGPT | Claude | Gemini |
 |---|---|---|---|
 | Maker | OpenAI | Anthropic | Google |
-| Live web results come from | ChatGPT search, crawled by OAI-SearchBot plus third-party search providers | Claude's web search and web fetch tools | Google Search's index (Googlebot) |
+| Live web results come from | ChatGPT search, crawled by OAI-SearchBot; OpenAI says it sometimes partners with other search providers | Claude's web search and web fetch tools | Google Search's index (Googlebot) |
 | Crawler for search answers | OAI-SearchBot | Claude-SearchBot | Googlebot |
 | Fetch when a user asks | ChatGPT-User | Claude-User | Google's fetchers |
 | Training crawler / control | GPTBot | ClaudeBot | Google-Extended (a robots.txt token, not a separate crawler) |
@@ -43,11 +43,21 @@ Blocking a training crawler (GPTBot, ClaudeBot, Google-Extended) is a separate d
 
 ## What the research says
 
-A 2023 research paper, GEO: Generative Engine Optimization (Aggarwal et al.), tested content changes on a benchmark of queries. It reported that adding citations to sources, quotations and statistics made content noticeably more visible in generative engine answers, while keyword stuffing did not help. It is one study on a test benchmark, not a guarantee for any assistant, but it matches what the assistants' makers say: clear, well-sourced content is easier to cite.
+A 2023 research paper, GEO: Generative Engine Optimization (Aggarwal et al.), tested content changes on a benchmark of queries. It reported that adding citations to sources, quotations from relevant sources and statistics boosted source visibility by over 40% across its test queries, while keyword stuffing did not help. It is one study on a test benchmark, not a guarantee for any assistant, but it matches what the assistants' makers say: clear, well-sourced content is easier to cite.
 
 ## Want it done for you?
 
 GTM Managers runs [AI search optimization](https://gtmmanagers.com/ai-search-optimization/) for B2B companies as part of a complete [go-to-market engine](https://gtmmanagers.com/go-to-market-agency/): answer pages, comparison pages, structured data, crawler access and monthly answer checks in ChatGPT, Claude and Gemini.
+
+## Sources
+
+Checked on 2026-12-09 against each company's own documentation:
+
+- OpenAI: Overview of OpenAI crawlers
+- Anthropic: Does Anthropic crawl data from the web, and how can site owners block the crawler?
+- Google Search Central: AI features and your website
+- Google: How the Google-Extended product token works
+- Aggarwal et al.: GEO: Generative Engine Optimization (KDD 2024)
 
 ## Frequently asked questions
 

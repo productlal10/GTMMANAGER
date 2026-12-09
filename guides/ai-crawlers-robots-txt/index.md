@@ -52,6 +52,15 @@ To opt out of training but stay citable, change the second block to `Disallow: /
 
 This guide is part of [AI search optimization: the complete guide](https://gtmmanagers.com/ai-search/), which covers ChatGPT, Claude and Gemini step by step. To have it done for you, see [AI search optimization (GEO and AEO)](https://gtmmanagers.com/ai-search-optimization/).
 
+## Sources
+
+Checked on 2026-12-09 against each company's own documentation:
+
+- OpenAI: Overview of OpenAI crawlers
+- Anthropic: Does Anthropic crawl data from the web, and how can site owners block the crawler?
+- Google: List of Google's common crawlers
+- Google: How the Google-Extended product token works
+
 ## Frequently asked questions
 
 ### Should I block GPTBot?

@@ -29,6 +29,13 @@ For most B2B companies, yes, and it is one piece of work rather than three. A pa
 
 This guide is part of [AI search optimization: the complete guide](https://gtmmanagers.com/ai-search/), which covers ChatGPT, Claude and Gemini step by step. To have it done for you, see [AI search optimization (GEO and AEO)](https://gtmmanagers.com/ai-search-optimization/).
 
+## Sources
+
+Checked on 2026-12-09 against each company's own documentation:
+
+- Aggarwal et al.: GEO: Generative Engine Optimization (KDD 2024)
+- Google Search Central: AI features and your website
+
 ## Frequently asked questions
 
 ### What is GEO in marketing?

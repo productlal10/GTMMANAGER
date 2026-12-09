@@ -39,6 +39,13 @@ Anthropic says its crawlers respect robots.txt, including `Crawl-delay`. Blockin
 
 This guide is part of [AI search optimization: the complete guide](https://gtmmanagers.com/ai-search/), which covers ChatGPT, Claude and Gemini step by step. To have it done for you, see [AI search optimization (GEO and AEO)](https://gtmmanagers.com/ai-search-optimization/).
 
+## Sources
+
+Checked on 2026-12-09 against each company's own documentation:
+
+- Anthropic: Does Anthropic crawl data from the web, and how can site owners block the crawler?
+- llmstxt.org: The /llms.txt file (proposal by Jeremy Howard, 2024)
+
 ## Frequently asked questions
 
 ### How do I get my website cited by Claude?

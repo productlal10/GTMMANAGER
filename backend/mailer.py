@@ -38,8 +38,28 @@ _lock = threading.Lock()
 _recent = {}   # email -> last submit time (60 s per-email rate limit)
 _hour = {}     # "YYYYMMDDHH" -> client confirmations sent
 
-def clean(v, n):
-    return str(v or "").replace("\r", "").strip()[:n]
+def clean(v, n, multiline=False):
+    s = str(v or "").replace("\r", "").replace("\x00", "")
+    if not multiline:  # single-line fields go into email headers: no line breaks or control characters
+        s = re.sub(r"[\x00-\x1f\x7f]+", " ", s)
+    return s.strip()[:n]
+
+_ip_hits = {}  # ip -> list of recent submit times (max IP_MAX per IP_WINDOW seconds)
+IP_MAX, IP_WINDOW = 5, 600
+
+def ip_allowed(ip):
+    now = time.time()
+    with _lock:
+        hits = [t for t in _ip_hits.get(ip, []) if now - t < IP_WINDOW]
+        if len(hits) >= IP_MAX:
+            _ip_hits[ip] = hits
+            return False
+        hits.append(now)
+        _ip_hits[ip] = hits
+        if len(_ip_hits) > 5000:
+            for k in [k for k, v in _ip_hits.items() if not v or now - v[-1] > IP_WINDOW]:
+                del _ip_hits[k]
+        return True
 
 def fill(tpl, vars):
     return re.sub(r"\{\{(\w+)\}\}", lambda m: vars.get(m.group(1), m.group(0)), tpl)
@@ -63,7 +83,8 @@ def send(to, subject, text, html_body=None, cc=None, reply_to=None, from_name=SE
 def handle(p):
     if p.get("website"):           # honeypot
         return {"ok": True}
-    lead = {k: clean(p.get(k), n) for k, n in (("name", 120), ("email", 200), ("company", 160), ("market", 80), ("message", 4000), ("type", 20))}
+    lead = {k: clean(p.get(k), n) for k, n in (("name", 120), ("email", 200), ("company", 160), ("market", 80), ("type", 20))}
+    lead["message"] = clean(p.get("message"), 4000, multiline=True)
     lead["email"] = lead["email"].lower()
     if not lead["name"] or not lead["company"] or not EMAIL_RE.match(lead["email"]):
         return {"ok": False, "error": "Please add your name, a valid work email and your company."}
@@ -121,6 +142,10 @@ class H(BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
+            ip = self.headers.get("X-Real-IP") or self.client_address[0]
+            if not ip_allowed(ip):
+                self._json(429, {"ok": False, "error": "Too many requests. Please try again in a few minutes or email ghanshyam@gtmmanagers.com."})
+                return
             n = min(int(self.headers.get("Content-Length") or 0), 20000)
             raw = self.rfile.read(n).decode("utf-8", "replace")
             p = {k: v[0] for k, v in parse_qs(raw).items()}
