@@ -1,7 +1,7 @@
-/* Inline lead form on content pages -> same Google Apps Script as the homepage (backend/Code.gs).
+/* Inline lead form on content pages -> /api/lead (backend/mailer.py on the AWS server).
    The page path is appended to the message so the team sees which page converted. */
 (function () {
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzbO08Q6Z0pX06IhPb5lnUNLfijyzCh73M5kTqyyc85vfyDfc17CQ0ULjG1x9hkmb4E/exec';
+  var ENDPOINT = '/api/lead';
   var f = document.getElementById('lead-form');
   if (!f) return;
   var btn = f.querySelector('button[type="submit"]'), st = f.querySelector('.form-status');
@@ -40,7 +40,7 @@
 })();
 /* Client feedback / testimonial form (/testimonials/) -> same Apps Script, marked type=testimonial. */
 (function () {
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzbO08Q6Z0pX06IhPb5lnUNLfijyzCh73M5kTqyyc85vfyDfc17CQ0ULjG1x9hkmb4E/exec';
+  var ENDPOINT = '/api/lead';
   var f = document.getElementById('testimonial-form');
   if (!f) return;
   var btn = f.querySelector('button[type="submit"]'), st = f.querySelector('.form-status');
